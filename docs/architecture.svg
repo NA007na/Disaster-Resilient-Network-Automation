@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, Inter, system-ui, sans-serif">
+  <rect width="1000" height="560" fill="#fafaf8"/>
+  <style>
+    .plane { fill: #ffffff; stroke: #eceeec; }
+    .box { fill: #ffffff; stroke: #dfe3e0; }
+    .t { font-size: 15px; fill: #232a2a; }
+    .s { font-size: 12px; fill: #8c9695; }
+    .lab { font-size: 12px; fill: #8c9695; letter-spacing: .02em; }
+    .arrow { stroke: #4f7fa6; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+    .note { font-size: 12px; fill: #2f5d80; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4f7fa6"/>
+    </marker>
+  </defs>
+
+  <!-- Application plane -->
+  <rect class="plane" x="30" y="24" width="940" height="120" rx="14"/>
+  <text class="lab" x="50" y="50">APPLICATION PLANE</text>
+  <rect class="box" x="50" y="62" width="280" height="64" rx="10"/>
+  <text class="t" x="66" y="88">Dashboard</text>
+  <text class="s" x="66" y="108">FastAPI + WebSocket, live topology</text>
+  <rect class="box" x="360" y="62" width="280" height="64" rx="10"/>
+  <text class="t" x="376" y="88">Disaster simulator</text>
+  <text class="s" x="376" y="108">Earthquake, flood, power, cascade</text>
+  <rect class="box" x="670" y="62" width="280" height="64" rx="10"/>
+  <text class="t" x="686" y="88">Benchmark</text>
+  <text class="s" x="686" y="108">OSPF vs reactive SDN vs resilient SDN</text>
+
+  <path class="arrow" d="M500 144 L500 196"/>
+  <path class="arrow" d="M470 196 L470 144"/>
+  <text class="note" x="514" y="176">Northbound: REST / JSON state, config</text>
+
+  <!-- Control plane -->
+  <rect class="plane" x="30" y="200" width="940" height="170" rx="14"/>
+  <text class="lab" x="50" y="226">CONTROL PLANE  ·  resilient controller (os-ken / Ryu)</text>
+  <rect class="box" x="50" y="240" width="170" height="110" rx="10"/>
+  <text class="t" x="64" y="266">Network state</text>
+  <text class="s" x="64" y="288">PortStatus events</text>
+  <text class="s" x="64" y="306">switch up / down</text>
+  <text class="s" x="64" y="324">global view</text>
+  <rect class="box" x="236" y="240" width="170" height="110" rx="10"/>
+  <text class="t" x="250" y="266">Routing</text>
+  <text class="s" x="250" y="288">Dijkstra (delay)</text>
+  <text class="s" x="250" y="306">Q-learning (delay,</text>
+  <text class="s" x="250" y="324">load, loss)</text>
+  <rect class="box" x="422" y="240" width="170" height="110" rx="10"/>
+  <text class="t" x="436" y="266">Protection</text>
+  <text class="s" x="436" y="288">per-hop detours</text>
+  <text class="s" x="436" y="306">fast-failover</text>
+  <text class="s" x="436" y="324">group compiler</text>
+  <rect class="box" x="608" y="240" width="170" height="110" rx="10"/>
+  <text class="t" x="622" y="266">QoS policy</text>
+  <text class="s" x="622" y="288">DSCP classes</text>
+  <text class="s" x="622" y="306">set_queue 1, 2, 3</text>
+  <text class="s" x="622" y="324">strict priority</text>
+  <rect class="box" x="794" y="240" width="156" height="110" rx="10"/>
+  <text class="t" x="808" y="266">Monitor</text>
+  <text class="s" x="808" y="288">port + flow stats</text>
+  <text class="s" x="808" y="306">utilisation, loss</text>
+  <text class="s" x="808" y="324">every 1 s</text>
+
+  <path class="arrow" d="M500 370 L500 422"/>
+  <path class="arrow" d="M470 422 L470 370"/>
+  <text class="note" x="514" y="402">Southbound: OpenFlow 1.3  FlowMod · GroupMod (FF) · PortStatus · Stats</text>
+
+  <!-- Data plane -->
+  <rect class="plane" x="30" y="426" width="940" height="110" rx="14"/>
+  <text class="lab" x="50" y="452">DATA PLANE  ·  9 Open vSwitch switches in Mininet (or the built-in emulator)</text>
+  <g fill="#ffffff" stroke="#cfd6d3">
+    <circle cx="120" cy="494" r="16"/><circle cx="210" cy="494" r="16"/><circle cx="300" cy="494" r="16"/>
+    <circle cx="390" cy="494" r="16"/><circle cx="480" cy="494" r="16"/><circle cx="570" cy="494" r="16"/>
+    <circle cx="660" cy="494" r="16"/><circle cx="750" cy="494" r="16"/><circle cx="840" cy="494" r="16"/>
+  </g>
+  <g font-size="11" fill="#232a2a" text-anchor="middle">
+    <text x="120" y="498">s1</text><text x="210" y="498">s2</text><text x="300" y="498">s3</text>
+    <text x="390" y="498">s4</text><text x="480" y="498">s5</text><text x="570" y="498">s6</text>
+    <text x="660" y="498">s7</text><text x="750" y="498">s8</text><text x="840" y="498">s9</text>
+  </g>
+  <g stroke="#9dbfe0" stroke-width="2">
+    <line x1="136" y1="494" x2="194" y2="494"/><line x1="226" y1="494" x2="284" y2="494"/>
+    <line x1="316" y1="494" x2="374" y2="494"/><line x1="406" y1="494" x2="464" y2="494"/>
+    <line x1="496" y1="494" x2="554" y2="494"/><line x1="586" y1="494" x2="644" y2="494"/>
+    <line x1="676" y1="494" x2="734" y2="494"/><line x1="766" y1="494" x2="824" y2="494"/>
+  </g>
+  <text class="s" x="872" y="490">flow tables</text>
+  <text class="s" x="872" y="506">FF groups, queues</text>
+</svg>

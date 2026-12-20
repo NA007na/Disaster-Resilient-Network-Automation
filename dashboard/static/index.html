@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disaster Resilient Network</title>
+<meta name="description" content="A city network that keeps emergency traffic flowing when disasters hit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/tokens.css?v=4">
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#overview" data-tab="overview">Disaster Resilient Network</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="tabs">Menu</button>
+    <nav class="tabs" id="tabs" role="tablist">
+      <a href="#overview" data-tab="overview" role="tab">Overview</a>
+      <a href="#demo" data-tab="demo" role="tab">Live demo</a>
+      <a href="#how" data-tab="how" role="tab">How it works</a>
+      <a href="#results" data-tab="results" role="tab">Results</a>
+      <span class="tab-line" id="tab-line" aria-hidden="true"></span>
+    </nav>
+    <span class="source" id="source"><i></i><span id="source-text">Connecting</span></span>
+  </div>
+</header>
+
+<main>
+<!-- Overview ---------------------------------------------------------->
+<section class="view" id="view-overview" data-view="overview">
+  <div class="page hero">
+    <h1 class="hero-h">When disaster hits, <em>emergency calls</em> keep getting through.</h1>
+    <div class="hero-side">
+      <p>This is a small city network: hospitals, a fire station, a relief camp and homes, joined by cables and switches.</p>
+      <p>When an earthquake, flood or power cut breaks part of it, our design moves emergency traffic out of harm's way, often before the disaster even arrives.</p>
+      <a class="pill pill-ink" href="#demo" data-tab="demo">Try the live demo &rarr;</a>
+    </div>
+  </div>
+
+  <div class="page section reveal">
+    <p class="eyebrow">What's new</p>
+    <h2 class="h2">Our design against old-style routing, across the same four disasters</h2>
+    <div class="rows" id="new-rows"><p class="muted">Loading results&hellip;</p></div>
+    <p class="caption" id="new-src"></p>
+  </div>
+
+  <div class="page section reveal">
+    <p class="eyebrow">How a disaster plays out</p>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3>A warning arrives</h3><p>Earthquake sensors, flood forecasts and power-grid alarms often give a few seconds' notice.</p></li>
+      <li><span class="step-n">2</span><h3>Traffic moves first</h3><p>The network uses those seconds to move traffic off the cables in the danger area.</p></li>
+      <li><span class="step-n">3</span><h3>Backups take over</h3><p>If something breaks anyway, each switch already knows a backup route and switches to it on its own.</p></li>
+    </ol>
+    <p class="more-link"><a href="#how" data-tab="how">How it works &rarr;</a></p>
+  </div>
+</section>
+
+<!-- Live demo --------------------------------------------------------->
+<section class="view" id="view-demo" data-view="demo" hidden>
+  <div class="page head">
+    <h1 class="h1">What happens when a disaster hits?</h1>
+    <p class="lede">Pick a disaster and press Start. Blue dots are emergency traffic. You can also click any cable or switch to break it yourself.</p>
+  </div>
+  <div class="page demo">
+    <div class="demo-side">
+      <div class="pills" id="disasters" role="group" aria-label="Disaster"></div>
+      <p class="dis-sum" id="dis-sum"></p>
+      <div class="actions">
+        <button class="pill pill-ink" id="trigger">Start disaster</button>
+        <button class="pill" id="restore">Reset</button>
+      </div>
+
+      <div class="status" id="status" aria-live="polite">
+        <p class="status-tag" id="st-tag"></p>
+        <h2 class="status-h" id="st-head">Connecting&hellip;</h2>
+        <p class="status-sub" id="st-sub"></p>
+        <ol class="stepper" id="story"></ol>
+      </div>
+
+      <div class="nums" id="kpis"></div>
+    </div>
+
+    <figure class="map-fig">
+      <svg id="city" viewBox="-400 -160 1800 940" preserveAspectRatio="xMidYMid meet" role="img" aria-label="City network map"></svg>
+      <figcaption class="legend">
+        <span><i class="lg-em"></i>Emergency traffic</span>
+        <span><i class="lg-other"></i>Other traffic</span>
+        <span><i class="lg-down"></i>Broken cable</span>
+        <span><i class="lg-risk"></i>Danger area</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="page details-wrap">
+    <details class="details">
+      <summary>Who is connected <span class="muted" id="svc-count"></span></summary>
+      <div class="svc-grid" id="services"></div>
+    </details>
+    <details class="details">
+      <summary>Change the network</summary>
+      <p class="muted small">Turn a feature off, then run the same disaster again to see what it protects against.</p>
+      <div class="opts">
+        <label class="opt"><span>Early warning<small>Move traffic before the disaster hits</small></span><button class="switch" data-k="early_warning" role="switch" aria-label="Early warning"></button></label>
+        <label class="opt"><span>Instant backups<small>A backup route stored in every switch</small></span><button class="switch" data-k="fast_failover" role="switch" aria-label="Instant backups"></button></label>
+        <label class="opt"><span>Safe backups<small>Backup routes avoid the same danger area</small></span><button class="switch" data-k="risk_aware" role="switch" aria-label="Safe backups"></button></label>
+        <label class="opt"><span>Emergency first<small>Emergency traffic gets its own priority lane</small></span><button class="switch" data-k="qos" role="switch" aria-label="Emergency first"></button></label>
+        <div class="opt"><span>How routes are chosen<small>Shortest cable path, or learned from measured delay and loss</small></span>
+          <div class="pills sm" id="seg-routing"><button class="pill" data-v="dijkstra">Shortest</button><button class="pill" data-v="qlearning">Learning</button></div></div>
+        <div class="opt"><span>Who decides the routes<small>A central controller, or each switch on its own (old-style routing)</small></span>
+          <div class="pills sm" id="seg-mode"><button class="pill" data-v="sdn">Controller</button><button class="pill" data-v="legacy">Old-style</button></div></div>
+        <div class="opt"><span>Traffic load <small id="load-val"></small></span><input type="range" id="load" min="50" max="160" step="10" aria-label="Traffic load"></div>
+      </div>
+    </details>
+    <details class="details">
+      <summary>Event log</summary>
+      <ol class="log" id="log"></ol>
+    </details>
+  </div>
+</section>
+
+<!-- How it works ------------------------------------------------------>
+<section class="view" id="view-how" data-view="how" hidden>
+  <div class="page head">
+    <h1 class="h1">How does the network <em>protect itself</em>?</h1>
+    <p class="lede">The switches only pass traffic along. A central computer, the <b>controller</b>, decides every route and sends each switch its instructions. It uses four defences.</p>
+  </div>
+  <div class="page section-tight reveal">
+    <ol class="defences">
+      <li><span class="step-n">1</span><div><h3>Early warning</h3><p>When an alert comes in, routes through the danger area become expensive, and traffic moves away before anything breaks.</p></div></li>
+      <li><span class="step-n">2</span><div><h3>Instant backups</h3><p>Every switch holds a backup route for each cable it uses, and switches to it by itself the moment the cable dies, without asking the controller.</p></div></li>
+      <li><span class="step-n">3</span><div><h3>Safe backups</h3><p>A backup route is no use if the same flood takes it out, so backups avoid the danger area of the route they protect.</p></div></li>
+      <li><span class="step-n">4</span><div><h3>Emergency first</h3><p>Each cable has priority lanes. When capacity runs short, ambulance and hospital traffic go first and home internet waits.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="page section reveal">
+    <p class="eyebrow">Look inside a switch</p>
+    <h2 class="h2" id="of-head">Click a switch</h2>
+    <div class="of">
+      <figure class="of-map-fig">
+        <svg id="of-map" viewBox="80 40 860 560" role="img" aria-label="Switches; click one"></svg>
+        <figcaption class="caption">Click a switch. Break a cable on the Live demo and watch its backup take over here.</figcaption>
+      </figure>
+      <div>
+        <p class="sub-h">Backup routes in this switch</p>
+        <div id="groups"></div>
+      </div>
+    </div>
+    <details class="details">
+      <summary>Every instruction in this switch</summary>
+      <p class="muted small">The rules the controller installed, written in OpenFlow, the standard language controllers use to talk to switches.</p>
+      <div class="scroll"><table class="t"><thead><tr><th>Service</th><th>Matches traffic</th><th>Then do</th><th class="num">Packets</th></tr></thead><tbody id="flows"></tbody></table></div>
+    </details>
+    <details class="details">
+      <summary>Ports and cables <span class="muted mono" id="dev-dpid"></span></summary>
+      <div class="scroll"><table class="t"><thead><tr><th>Port</th><th>Cable goes to</th><th class="num">Traffic (Mbit/s)</th><th>Cable</th></tr></thead><tbody id="ports"></tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<!-- Results ----------------------------------------------------------->
+<section class="view" id="view-results" data-view="results" hidden>
+  <div class="page head">
+    <h1 class="h1" id="res-claim">Is it better than the alternatives?</h1>
+    <p class="lede" id="res-lede">We ran four disasters against five network designs, from old-style routing to ours.</p>
+  </div>
+
+  <div class="page" id="res-running" hidden>
+    <p class="muted" id="res-running-text">Running the disasters&hellip;</p>
+    <div class="progress"><div id="res-progress"></div></div>
+  </div>
+  <div class="page" id="res-empty" hidden>
+    <button class="pill pill-ink" id="run-bench">Run the comparison</button>
+  </div>
+
+  <div id="res-content" hidden>
+    <div class="page section-tight reveal">
+      <div class="scroll"><table class="t big-t">
+        <thead><tr><th>Network design</th><th class="num">Emergency traffic delivered<small>higher is better</small></th><th class="num">Services cut off<small>lower is better</small></th><th class="num">Time to recover<small>lower is better</small></th></tr></thead>
+        <tbody id="res-table"></tbody>
+      </table></div>
+      <p class="caption" id="res-table-note"></p>
+    </div>
+
+    <div class="page section reveal"><figure class="fig">
+      <p class="eyebrow">Per disaster</p>
+      <h2 class="h2">Emergency traffic delivered</h2>
+      <div class="pills sm legend-pills" id="design-key"></div>
+      <div class="chart-box tall"><canvas id="ch-delivery"></canvas></div>
+      <figcaption class="caption" id="cap-delivery"></figcaption>
+    </figure></div>
+
+    <div class="page section-tight">
+      <details class="details" id="morecharts">
+        <summary>More detail</summary>
+        <div class="fig-grid">
+          <figure class="fig"><h3 class="h3">Time to recover, per design</h3><div class="chart-box"><canvas id="ch-recovery"></canvas></div><figcaption class="caption" id="cap-recovery"></figcaption></figure>
+          <figure class="fig"><h3 class="h3">Earthquake, over time</h3><div class="chart-box"><canvas id="ch-timeline"></canvas></div><figcaption class="caption" id="cap-timeline"></figcaption></figure>
+          <figure class="fig"><h3 class="h3">More traffic than normal</h3><div class="chart-box"><canvas id="ch-stress"></canvas></div><figcaption class="caption" id="cap-stress"></figcaption></figure>
+          <figure class="fig"><h3 class="h3">How fast the learning router learns</h3><div class="chart-box"><canvas id="ch-learn"></canvas></div><figcaption class="caption" id="cap-learn"></figcaption></figure>
+        </div>
+        <p class="small muted method">How it's measured: route computation and learning are timed for real. How long a failure takes to notice is modelled on published timings for old-style routing timers, controller messages and switch backups. <span id="res-src"></span> <button class="link" id="rerun">Run it again</button></p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" hidden><span id="toast-text"></span><button class="link" id="toast-btn"></button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/city.js?v=4"></script>
+<script src="/static/app.js?v=4"></script>
+</body>
+</html>

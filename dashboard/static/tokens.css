@@ -1,0 +1,59 @@
+/* Design tokens: the only place colours, fonts, spacing and radii are defined. */
+:root {
+  /* colour */
+  --paper: #FFFFFF;
+  --paper-warm: #F4F3EE;
+  --ink: #26211C;
+  --ink-2: #6E675F;          /* secondary text */
+  --ink-3: #9B948A;          /* tertiary / axis text */
+  --rule: #E3E0D7;           /* hairline borders */
+  --accent: #2F6FB3;         /* links, our design, focus */
+  --accent-soft: #E6EEF7;    /* pastel blue panel */
+  --alert: #D94F3D;          /* broken / cut off only */
+  --alert-soft: #FBEAE7;
+  --cream: #F7F1E1;          /* pastel panel */
+  --sage: #E7EDE3;           /* pastel panel */
+
+  /* one colour per design, same on every page */
+  --d-legacy: #C9C2B6;
+  --d-reactive: #9A9388;
+  --d-failover: #5E5850;
+  --d-resilient: #2F6FB3;
+  --d-rl: #8DB3DB;
+
+  /* type */
+  --font-sans: "Hanken Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --fs-hero: clamp(46px, 6.8vw, 100px);
+  --fs-h1: clamp(34px, 4.6vw, 60px);
+  --fs-h2: clamp(24px, 2.6vw, 32px);
+  --fs-big: clamp(36px, 4.2vw, 56px);   /* key numbers */
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-tiny: 12.5px;
+  --track-tight: -0.05em;
+  --track-head: -0.03em;
+
+  /* spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --section: clamp(56px, 8vw, 96px);    /* space between sections */
+
+  /* shape */
+  --radius-pill: 999px;
+  --radius: 6px;
+  --rule-w: 1px;
+  --rule-strong: 1.5px solid var(--ink);
+
+  /* layout + motion */
+  --page-w: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 160ms;
+  --t-slow: 520ms;
+}

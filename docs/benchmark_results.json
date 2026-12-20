@@ -1,0 +1,3736 @@
+{
+  "headline": "Recovery 1378x faster than OSPF, 99.3% of emergency traffic delivered, and 80% fewer service disruptions thanks to early warning",
+  "kpis": [
+    {
+      "value": "2.0",
+      "unit": "ms",
+      "label": "Mean recovery",
+      "note": "OSPF-style routing: 2.79 s"
+    },
+    {
+      "value": "1378",
+      "unit": "x",
+      "label": "Faster than OSPF",
+      "note": "Fast-failover switches locally"
+    },
+    {
+      "value": "99.3",
+      "unit": "%",
+      "label": "Emergency delivered",
+      "note": "Reactive SDN: 91.1%, OSPF: 75.2%"
+    },
+    {
+      "value": "80",
+      "unit": "%",
+      "label": "Fewer disruptions",
+      "note": "4 vs 20 service outages across 4 disasters"
+    }
+  ],
+  "charts": {
+    "heatmap": {
+      "rows": [
+        {
+          "key": "legacy",
+          "label": "Legacy OSPF"
+        },
+        {
+          "key": "reactive",
+          "label": "SDN reactive"
+        },
+        {
+          "key": "failover",
+          "label": "SDN + fast-failover + QoS"
+        },
+        {
+          "key": "resilient",
+          "label": "Resilient (ours)"
+        },
+        {
+          "key": "rl",
+          "label": "Resilient + Q-learning"
+        }
+      ],
+      "cols": [
+        "Earthquake",
+        "Flood",
+        "Power outage",
+        "Cascading failures"
+      ],
+      "values": [
+        [
+          40.1,
+          97.3,
+          75.0,
+          88.5
+        ],
+        [
+          77.6,
+          97.3,
+          89.7,
+          99.9
+        ],
+        [
+          99.9,
+          97.3,
+          99.9,
+          100.0
+        ],
+        [
+          100.0,
+          97.3,
+          100.0,
+          100.0
+        ],
+        [
+          100.0,
+          99.8,
+          100.0,
+          100.0
+        ]
+      ],
+      "title": "Emergency delivery stays above 97% for our design in every disaster; the worst case is Legacy OSPF in the earthquake at 40%"
+    },
+    "recovery": {
+      "title": "Recovery drops from seconds to milliseconds once backups live in the switch",
+      "labels": [
+        "Legacy OSPF",
+        "SDN reactive",
+        "SDN + fast-failover + QoS",
+        "Resilient (ours)",
+        "Resilient + Q-learning"
+      ],
+      "keys": [
+        "legacy",
+        "reactive",
+        "failover",
+        "resilient",
+        "rl"
+      ],
+      "values": [
+        2789.0,
+        13.69,
+        6.17,
+        2.02,
+        2.02
+      ],
+      "unit": "ms"
+    },
+    "timeline": {
+      "title": "Earthquake: early warning moves traffic first, so emergency throughput never dips",
+      "series": {
+        "legacy": [
+          {
+            "t": -0.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.94,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.88,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.83,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.78,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.73,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.68,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.58,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.53,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.48,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.43,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.38,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.28,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.23,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.18,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.13,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.08,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.02,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.07,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.12,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.17,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.22,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.32,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.37,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.42,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.47,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.52,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.62,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.67,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.72,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.77,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.82,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.92,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.97,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.09,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.15,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.21,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.39,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.45,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.51,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.69,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.75,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.81,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.93,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.05,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.11,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.17,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.23,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.29,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.35,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.41,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.47,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.53,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.59,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.65,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.71,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.77,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.83,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.89,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.95,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.01,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.07,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.13,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.19,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.25,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.31,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.37,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.43,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.49,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.55,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.61,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.67,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.73,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.79,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.85,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.91,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.97,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.03,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.09,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.15,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.21,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.27,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.33,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.39,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.45,
+            "critical": 0.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.51,
+            "critical": 1.08,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.57,
+            "critical": 10.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.63,
+            "critical": 10.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.69,
+            "critical": 20.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.75,
+            "critical": 20.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.81,
+            "critical": 20.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.87,
+            "critical": 20.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.93,
+            "critical": 20.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.99,
+            "critical": 20.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.05,
+            "critical": 40.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.11,
+            "critical": 53.33,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.17,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.23,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.29,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.35,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.41,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.47,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.53,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.59,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.65,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.71,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.77,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.83,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.89,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.95,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.01,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.07,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.13,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.19,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.25,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.31,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.37,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.43,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.49,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.55,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.61,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.67,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.73,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.79,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.85,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.91,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.97,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.03,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.09,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.15,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.21,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.27,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.33,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.39,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.45,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.51,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.57,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.63,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.69,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.75,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.81,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.87,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.93,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.99,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          }
+        ],
+        "reactive": [
+          {
+            "t": -0.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.94,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.88,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.83,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.78,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.73,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.68,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.58,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.53,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.48,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.43,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.38,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.28,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.23,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.18,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.13,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.08,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.02,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.07,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.12,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.17,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.22,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.32,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.37,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.42,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.47,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.52,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.62,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.67,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.72,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.77,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.82,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.92,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.97,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.09,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.15,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.21,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.39,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.45,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.51,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.69,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.75,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.81,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.93,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.05,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.11,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.17,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.23,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.29,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.35,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.41,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.47,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.53,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.59,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.65,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.71,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.77,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.83,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.89,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.95,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.01,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.07,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.13,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.19,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.25,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.31,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.37,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.43,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.49,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.55,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.61,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.67,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.73,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.79,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.85,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.91,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.97,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.03,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.09,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.15,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.21,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.27,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.33,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.39,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.45,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.51,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.57,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.63,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.69,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.75,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.81,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.87,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.93,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.99,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.05,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.11,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.17,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.23,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.29,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.35,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.41,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.47,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.53,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.59,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.65,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.71,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.77,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.83,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.89,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.95,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.01,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.07,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.13,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.19,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.25,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.31,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.37,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.43,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.49,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.55,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.61,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.67,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.73,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.79,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.85,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.91,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.97,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.03,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.09,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.15,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.21,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.27,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.33,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.39,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.45,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.51,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.57,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.63,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.69,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.75,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.81,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.87,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.93,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.99,
+            "critical": 70.0,
+            "critical_demand": 90.0
+          }
+        ],
+        "failover": [
+          {
+            "t": -0.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.94,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.88,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.83,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.78,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.73,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.68,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.58,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.53,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.48,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.43,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.38,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.28,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.23,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.18,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.13,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.08,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.02,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.07,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.12,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.17,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.22,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.32,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.37,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.42,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.47,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.52,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.62,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.67,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.72,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.77,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.82,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.92,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.97,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.09,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.15,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.21,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.39,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.45,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.51,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.69,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.75,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.81,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.93,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.05,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.11,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.17,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.23,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.29,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.35,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.41,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.47,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.53,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.59,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.65,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.71,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.77,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.83,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.89,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.95,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.01,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.07,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.13,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.19,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.25,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.31,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.37,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.43,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.49,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.55,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.61,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.67,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.73,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.79,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.85,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.91,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.97,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.09,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.15,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.21,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.39,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.45,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.51,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.69,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.75,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.81,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.93,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.05,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.11,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.17,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.23,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.29,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.35,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.41,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.47,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.53,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.59,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.65,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.71,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.77,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.83,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.89,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.95,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.01,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.07,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.13,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.19,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.25,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.31,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.37,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.43,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.49,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.55,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.61,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.67,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.73,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.79,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.85,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.91,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.97,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.09,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.15,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.21,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.39,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.45,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.51,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.69,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.75,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.81,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.93,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          }
+        ],
+        "resilient": [
+          {
+            "t": -0.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.94,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.88,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.83,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.78,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.73,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.68,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.58,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.53,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.48,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.43,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.38,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.28,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.23,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.18,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.13,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.08,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": -0.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.02,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.07,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.12,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.17,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.22,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.32,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.37,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.42,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.47,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.52,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.62,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.67,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.72,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.77,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.82,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.92,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 0.97,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.09,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.15,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.21,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.39,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.45,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.51,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.69,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.75,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.81,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.93,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 1.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.05,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.11,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.17,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.23,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.29,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.35,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.41,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.47,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.53,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.59,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.65,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.71,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.77,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.83,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.89,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 2.95,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.01,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.07,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.13,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.19,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.25,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.31,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.37,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.43,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.49,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.55,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.61,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.67,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.73,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.79,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.85,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.91,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 3.97,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.09,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.15,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.21,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.39,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.45,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.51,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.69,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.75,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.81,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.93,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 4.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.05,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.11,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.17,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.23,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.29,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.35,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.41,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.47,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.53,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.59,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.65,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.71,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.77,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.83,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.89,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 5.95,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.01,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.07,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.13,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.19,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.25,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.31,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.37,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.43,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.49,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.55,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.61,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.67,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.73,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.79,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.85,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.91,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 6.97,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.03,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.09,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.15,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.21,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.27,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.33,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.39,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.45,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.51,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.57,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.63,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.69,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.75,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.81,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.87,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.93,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          },
+          {
+            "t": 7.99,
+            "critical": 90.0,
+            "critical_demand": 90.0
+          }
+        ]
+      }
+    },
+    "disruptions": {
+      "title": "Early warning cuts service outages from 20 to 4",
+      "labels": [
+        "Earthquake",
+        "Flood",
+        "Power outage",
+        "Cascading failures"
+      ],
+      "series": {
+        "legacy": [
+          11,
+          0,
+          5,
+          4
+        ],
+        "reactive": [
+          11,
+          0,
+          5,
+          4
+        ],
+        "failover": [
+          11,
+          0,
+          5,
+          4
+        ],
+        "resilient": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "rl": [
+          0,
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    "stress": {
+      "title": "Under heavy load, priority queues hold emergency delivery at 100% while reactive SDN falls to 67%",
+      "loads": [
+        60,
+        80,
+        100,
+        120,
+        140,
+        160
+      ],
+      "series": {
+        "reactive": [
+          99.82,
+          93.43,
+          83.62,
+          77.09,
+          72.42,
+          67.13
+        ],
+        "failover": [
+          99.87,
+          99.87,
+          99.87,
+          99.87,
+          99.87,
+          99.87
+        ],
+        "resilient": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "learning": {
+      "episodes": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        290,
+        300
+      ],
+      "gap": [
+        22.4,
+        2.2,
+        2.2,
+        2.2,
+        2.2,
+        2.2,
+        2.2,
+        2.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dijkstra_gap": 51.56,
+      "converged_at": 90,
+      "title": "Q-learning finds the cheapest flood-safe paths in about 90 episodes; Dijkstra stays 52% above optimal"
+    }
+  },
+  "approaches": [
+    {
+      "key": "legacy",
+      "label": "Legacy OSPF"
+    },
+    {
+      "key": "reactive",
+      "label": "SDN reactive"
+    },
+    {
+      "key": "failover",
+      "label": "SDN + fast-failover + QoS"
+    },
+    {
+      "key": "resilient",
+      "label": "Resilient (ours)"
+    },
+    {
+      "key": "rl",
+      "label": "Resilient + Q-learning"
+    }
+  ],
+  "designs": [
+    {
+      "key": "legacy",
+      "label": "Legacy OSPF",
+      "plain": "Traditional routing, no SDN",
+      "recovery_ms": 2789.0,
+      "critical_delivery": 75.22,
+      "critical_latency": 17.96,
+      "disruptions": 20
+    },
+    {
+      "key": "reactive",
+      "label": "SDN reactive",
+      "plain": "Controller recomputes paths after a failure",
+      "recovery_ms": 13.69,
+      "critical_delivery": 91.13,
+      "critical_latency": 19.2,
+      "disruptions": 20
+    },
+    {
+      "key": "failover",
+      "label": "SDN + fast-failover + QoS",
+      "plain": "Backup ports in switches, priority queues",
+      "recovery_ms": 6.17,
+      "critical_delivery": 99.27,
+      "critical_latency": 8.94,
+      "disruptions": 20
+    },
+    {
+      "key": "resilient",
+      "label": "Resilient (ours)",
+      "plain": "Plus risk-zone backups and early-warning rerouting",
+      "recovery_ms": 2.02,
+      "critical_delivery": 99.33,
+      "critical_latency": 9.23,
+      "disruptions": 4
+    },
+    {
+      "key": "rl",
+      "label": "Resilient + Q-learning",
+      "plain": "Plus Q-learning routing on measured link quality",
+      "recovery_ms": 2.02,
+      "critical_delivery": 99.94,
+      "critical_latency": 9.46,
+      "disruptions": 4
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "earthquake",
+      "label": "Earthquake"
+    },
+    {
+      "key": "flood",
+      "label": "Flood"
+    },
+    {
+      "key": "power",
+      "label": "Power outage"
+    },
+    {
+      "key": "cascade",
+      "label": "Cascading failures"
+    }
+  ],
+  "table": {
+    "earthquake": {
+      "legacy": {
+        "recovery_ms": 2795.021,
+        "affected": 11,
+        "disruptions": 11,
+        "moved_early": 0,
+        "critical_delivery": 40.077,
+        "standard_delivery": 52.521,
+        "best_delivery": 42.476,
+        "delivery": 43.536,
+        "critical_latency": 47.487
+      },
+      "reactive": {
+        "recovery_ms": 13.897,
+        "affected": 11,
+        "disruptions": 11,
+        "moved_early": 0,
+        "critical_delivery": 77.583,
+        "standard_delivery": 99.769,
+        "best_delivery": 76.759,
+        "delivery": 81.295,
+        "critical_latency": 48.183
+      },
+      "failover": {
+        "recovery_ms": 4.413,
+        "affected": 11,
+        "disruptions": 11,
+        "moved_early": 0,
+        "critical_delivery": 99.857,
+        "standard_delivery": 99.965,
+        "best_delivery": 61.521,
+        "delivery": 81.419,
+        "critical_latency": 19.621
+      },
+      "resilient": {
+        "recovery_ms": 0.0,
+        "affected": 0,
+        "disruptions": 0,
+        "moved_early": 9,
+        "critical_delivery": 100.0,
+        "standard_delivery": 100.0,
+        "best_delivery": 61.538,
+        "delivery": 81.481,
+        "critical_latency": 19.634
+      },
+      "rl": {
+        "recovery_ms": 0.0,
+        "affected": 0,
+        "disruptions": 0,
+        "moved_early": 9,
+        "critical_delivery": 100.0,
+        "standard_delivery": 100.0,
+        "best_delivery": 61.538,
+        "delivery": 81.481,
+        "critical_latency": 19.634
+      }
+    },
+    "flood": {
+      "legacy": {
+        "recovery_ms": 0.0,
+        "affected": 0,
+        "disruptions": 0,
+        "moved_early": 0,
+        "critical_delivery": 97.333,
+        "standard_delivery": 100.0,
+        "best_delivery": 100.0,
+        "delivery": 99.111,
+        "critical_latency": 5.932
+      },
+      "reactive": {
+        "recovery_ms": 0.0,
+        "affected": 0,
+        "disruptions": 0,
+        "moved_early": 0,
+        "critical_delivery": 97.333,
+        "standard_delivery": 100.0,
+        "best_delivery": 100.0,
+        "delivery": 99.111,
+        "critical_latency": 5.932
+      },
+      "failover": {
+        "recovery_ms": 0.0,
+        "affected": 0,
+        "disruptions": 0,
+        "moved_early": 0,
+        "critical_delivery": 97.333,
+        "standard_delivery": 100.0,
+        "best_delivery": 100.0,
+        "delivery": 99.111,
+        "critical_latency": 5.213
+      },
+      "resilient": {
+        "recovery_ms": 0.0,
+        "affected": 0,
+        "disruptions": 0,
+        "moved_early": 0,
+        "critical_delivery": 97.333,
+        "standard_delivery": 100.0,
+        "best_delivery": 100.0,
+        "delivery": 99.111,
+        "critical_latency": 5.213
+      },
+      "rl": {
+        "recovery_ms": 0.0,
+        "affected": 0,
+        "disruptions": 0,
+        "moved_early": 0,
+        "critical_delivery": 99.778,
+        "standard_delivery": 100.0,
+        "best_delivery": 100.0,
+        "delivery": 99.926,
+        "critical_latency": 6.128
+      }
+    },
+    "power": {
+      "legacy": {
+        "recovery_ms": 2794.667,
+        "affected": 5,
+        "disruptions": 5,
+        "moved_early": 0,
+        "critical_delivery": 74.975,
+        "standard_delivery": 63.171,
+        "best_delivery": 62.234,
+        "delivery": 66.655,
+        "critical_latency": 13.343
+      },
+      "reactive": {
+        "recovery_ms": 13.791,
+        "affected": 5,
+        "disruptions": 5,
+        "moved_early": 0,
+        "critical_delivery": 89.665,
+        "standard_delivery": 99.834,
+        "best_delivery": 83.911,
+        "delivery": 88.778,
+        "critical_latency": 17.467
+      },
+      "failover": {
+        "recovery_ms": 12.07,
+        "affected": 5,
+        "disruptions": 5,
+        "moved_early": 0,
+        "critical_delivery": 99.898,
+        "standard_delivery": 99.883,
+        "best_delivery": 76.825,
+        "delivery": 88.786,
+        "critical_latency": 6.129
+      },
+      "resilient": {
+        "recovery_ms": 0.0,
+        "affected": 0,
+        "disruptions": 0,
+        "moved_early": 6,
+        "critical_delivery": 100.0,
+        "standard_delivery": 100.0,
+        "best_delivery": 76.923,
+        "delivery": 88.889,
+        "critical_latency": 7.287
+      },
+      "rl": {
+        "recovery_ms": 0.0,
+        "affected": 0,
+        "disruptions": 0,
+        "moved_early": 6,
+        "critical_delivery": 100.0,
+        "standard_delivery": 100.0,
+        "best_delivery": 76.923,
+        "delivery": 88.889,
+        "critical_latency": 7.287
+      }
+    },
+    "cascade": {
+      "legacy": {
+        "recovery_ms": 2777.316,
+        "affected": 4,
+        "disruptions": 4,
+        "moved_early": 0,
+        "critical_delivery": 88.483,
+        "standard_delivery": 84.495,
+        "best_delivery": 100.0,
+        "delivery": 93.29,
+        "critical_latency": 5.061
+      },
+      "reactive": {
+        "recovery_ms": 13.38,
+        "affected": 4,
+        "disruptions": 4,
+        "moved_early": 0,
+        "critical_delivery": 99.938,
+        "standard_delivery": 99.918,
+        "best_delivery": 100.0,
+        "delivery": 99.964,
+        "critical_latency": 5.234
+      },
+      "failover": {
+        "recovery_ms": 2.024,
+        "affected": 4,
+        "disruptions": 4,
+        "moved_early": 0,
+        "critical_delivery": 99.991,
+        "standard_delivery": 99.987,
+        "best_delivery": 100.0,
+        "delivery": 99.995,
+        "critical_latency": 4.78
+      },
+      "resilient": {
+        "recovery_ms": 2.024,
+        "affected": 4,
+        "disruptions": 4,
+        "moved_early": 0,
+        "critical_delivery": 99.991,
+        "standard_delivery": 99.987,
+        "best_delivery": 100.0,
+        "delivery": 99.995,
+        "critical_latency": 4.78
+      },
+      "rl": {
+        "recovery_ms": 2.024,
+        "affected": 4,
+        "disruptions": 4,
+        "moved_early": 0,
+        "critical_delivery": 99.991,
+        "standard_delivery": 99.987,
+        "best_delivery": 100.0,
+        "delivery": 99.995,
+        "critical_latency": 4.78
+      }
+    }
+  }
+}
