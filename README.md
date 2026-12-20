@@ -8,6 +8,14 @@ Everything runs in a built-in Python emulator with a web dashboard, so it works 
 
 ## Quick start
 
+### Run in your browser (no install)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/NA007na/Disaster-Resilient-Network-Automation?quickstart=1)
+
+Click the button, then **Create codespace**. After about a minute the requirements are installed, the dashboard starts on its own, and a browser tab opens with it. If no tab opens, go to the **Ports** tab and click the globe icon next to port 8000. Stop the codespace when you're done (github.com/codespaces → **…** → **Stop**) so it doesn't use up your free hours.
+
+### Run on your own computer
+
 Needs **Python 3.10+** (and internet on the first run to install packages).
 
 ```bash
