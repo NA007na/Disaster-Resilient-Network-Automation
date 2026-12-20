@@ -11,7 +11,7 @@ Everything runs in a built-in Python emulator with a web dashboard, so it works 
 Needs **Python 3.10+** (and internet on the first run to install packages).
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/NA007na/Disaster-Resilient-Network-Automation.git
 cd Disaster-Resilient-Network-Automation
 
 # macOS / Linux
